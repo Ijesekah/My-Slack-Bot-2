@@ -31,7 +31,7 @@ app.command("/toothless-help", async ({ ack, respond}) => {
     /tootless-computer - Gives a random computer/ict question
     /toothless-geography - Gives a random geography question
     /toothless-art - Gives a random art question
-    /toothless-random - Gives a random question from any subject`
+    /toothless-random - Gives a random question from a random subject`
   });
 });
 
@@ -44,11 +44,39 @@ app.command("/toothless-science", async ({ ack, respond }) => {
 
   try {
     const response = await axios.get("https://opentdb.com/api.php?amount=1&category=17");
-    const question = response.data.results[0];
-    await respond({ text: ` Science questions:\n${decode(question.question)}`}); 
+    const q = response.data.results[0];
+    const question = decode(q.question);
+    const correct = decode(q.correct_answer);
+    const options = [...q.incorrect_answers, q.correct_answer];
+    options.sort(() => Math.random() - 0.5);
+
+    await respond({
+      text: question,
+      blocks: [
+        {
+          type: "section",
+          text: { type: "mrkdwn", text: `*SCIENCE QUIZ*\n${question}` }
+        },
+        {
+          type: "actions", elements: options.map((opt) => (
+            {type:"button", text: {type: "plain_text", text: decode(opt) }, 
+            value: decode(opt) + "|||" + correct, action_id: "quiz_answer" })) }
+      ]
+    });
   } catch (err) {
-    await respond({ text: "Failed to load question"});
+    console.error("Failed to load a science question:", err);
+    await respond({ text: "Failed to load questions." });
   }
+});
+
+app.action("quiz_answer", async ({ action, ack, respond }) => {
+  await ack();
+
+  const [, correct] = action.value.split("|||");
+  const answer = action.value.slice(0, action.value.lastIndexOf("|||"));
+  await respond({
+    text: answer === correct ? "Correct!" : `Wrong! The correct answer is ${correct}.`
+  });
 });
 
 (async () => {
