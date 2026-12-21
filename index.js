@@ -111,7 +111,7 @@ app.command("/toothless-history", async ({ ack, respond}) => {
   await ack();
 
   try{
-    const respnse = await axios.get("https://opentdb.com/api.php?amount=")
+    const respnse = await axios.get("https://opentdb.com/api.php?amount=1&category=");
     const q = response.data.results[0];
     const questions = decode(q.question);
     const correct = decode(q.question_answer);
@@ -119,7 +119,17 @@ app.command("/toothless-history", async ({ ack, respond}) => {
   }
 })
 
-app.commands
+app.commands("/toothless-computer", async ({ ack, respond}) => {
+  await ack();
+
+  try{
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
+    const q = response.data.results[0];
+    const questions = decode(q.question);
+    const correct = decode(q.question-answer);
+    const option = [...q.incorrect_answers, q.correct_answer];
+  }
+})
 (async () => {
   await app.start();
   console.log("bot is running!");
