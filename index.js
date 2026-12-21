@@ -106,9 +106,20 @@ app.command("/toothless-english", async ({ ack, respond}) => {
 
   }
 })
+//history command
+app.command("/toothless-history", async ({ ack, respond}) => {
+  await ack();
 
-app.command
+  try{
+    const respnse = await axios.get("https://opentdb.com/api.php?amount=")
+    const q = response.data.results[0];
+    const questions = decode(q.question);
+    const correct = decode(q.question_answer);
+    const option = [...q.incorrect_answers, q.correct_answer];
+  }
+})
 
+app.commands
 (async () => {
   await app.start();
   console.log("bot is running!");
