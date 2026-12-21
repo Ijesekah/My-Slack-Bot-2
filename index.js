@@ -50,19 +50,14 @@ app.command("/toothless-science", async ({ ack, respond }) => {
     const options = [...q.incorrect_answers, q.correct_answer];
     options.sort(() => Math.random() - 0.5);
 
+    console.log("QUESTION:", question);
+    console.log("OPTIONS:", options);
+    console.log("CORRECT:", correct);
+
     await respond({
-      text: question,
-      blocks: [
-        { type: "section", text: { type:"mrkdwn", text: `*SCIENCE QUIZ*\n${question}`} },
-        { type: "actions", elements: options.map((opt) => ({ type:"button", text:{type: "plain_text", text: decode(opt).slice(0, 70 )},
-      value: decode(opt) + "|||" + correct, action_id: "quiz_answer"})) }
-      ]
-    });
-  } catch (err) {
-    console.error("Failed to load a science question:", err.message);
-    await respond({ text: "Failed to load questions." });
-  }
+    text: question
 });
+  } catch (err) {}
 
 app.action('quiz_answer', async ({ ack, body, client}) => {
   await ack();
