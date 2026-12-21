@@ -50,12 +50,12 @@ app.command("/toothless-science", async ({ ack, respond }) => {
     const options = [...q.incorrect_answers, q.correct_answer];
     options.sort(() => Math.random() - 0.5);
 
-    await respond,({
+    await respond({
       text: question,
       blocks: [
         { type: "section", text: { type:"mrkdwn", text: `*SCIENCE QUIZ*\n${question}`} },
         { type: "actions", elements: options.map((opt) => ({ type:"button", text:{type: "plain_text", text: decode(opt).slice(0, 70 )},
-      value: decode(opt) = "|||" + correct, action_id: "quiz_answer"})) }
+      value: decode(opt) + "|||" + correct, action_id: "quiz_answer"})) }
       ]
     });
   } catch (err) {
