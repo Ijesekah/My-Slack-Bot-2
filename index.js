@@ -69,13 +69,24 @@ app.command("/toothless-science", async ({ ack, respond }) => {
   }
 });
 
-app.action("quiz_answer", async ({ action, ack, respond }) => {
-  await ack();
+app.action('quiz_answer', async ({ ack, body, client}) => {
+  awaitack();
+  const parts = body.actions[0].value.split('|||');
+  const picked = parts[0];
+  const correct = parts[1];
 
-  const [, correct] = action.value.split("|||");
-  const answer = action.value.slice(0, action.value.lastIndexOf("|||"));
-  await respond({
-    text: answer === correct ? "Correct!" : `Wrong! The correct answer is ${correct}.`
+  let text = "";
+  if (picked === correct) {
+    text = `✔ Correct! The answer is *${correct}*`;
+  } else {
+    text =`❌ Wrong! Correct answer is *${correct}*`
+  }
+
+  await client.chat.update({
+    channel: body.channel.id,
+    ts: body.message.ts,
+    text: text,
+    blocks: [{ type: "section", text:{ type: "mrkdwn", block_id, text: text} }]
   });
 });
 
