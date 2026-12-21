@@ -39,7 +39,7 @@ function decode(text) {
   return text.replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g,">");
 }
 //science command
-app.command("/toothless-science", async ({ ack, respond }) => {
+app.command("/toothless-science", async ({ ack, body, client, respond }) => {
   await ack();
 
   try {
@@ -54,12 +54,30 @@ app.command("/toothless-science", async ({ ack, respond }) => {
     console.log("OPTIONS:", options);
     console.log("CORRECT:", correct);
 
-    await respond({
-    text: question
+    await client.chat.postMessage({
+      channel: body.channel_id,
+      text: question,
+      blocks: [
+      {
+        type: "section",
+        text: { type: "mrkdwn", text: `*SCIENCE QUIZ*\n${question}`} 
+      },
+      {
+        type: "actions",
+        elements: options.map((opt, i) => ({
+          type: "button",
+          text: { type: "plain_text", text: decode(opt).slice(0, 70) },
+          value: decode(opt) + "|||" + correct,
+          action_id: `quiz_answer_${i}`
+        }))
+      }
+    ]
 });
-  } catch (err) {}
-
-app.action('quiz_answer', async ({ ack, body, client}) => {
+  } catch (err) {
+    console.error("REAL ERROR:", err.data || err.stack || err)
+  }
+});
+app.action(/quiz_answer_/, async ({ ack, body, client}) => {
   await ack();
   const parts = body.actions[0].value.split('|||');
   const picked = parts[0];
@@ -79,7 +97,7 @@ app.action('quiz_answer', async ({ ack, body, client}) => {
     blocks: [{ type: "section", text:{ type: "mrkdwn", text: text} }]
   });
 });
-
+/*
 //math command
 app.command("/toothless-math", async ({ ack, respond }) => {
   await ack();
@@ -89,7 +107,7 @@ app.command("/toothless-math", async ({ ack, respond }) => {
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct  = decode(q.correct_answer);
-    const option = [...q.incorrect_answers, q.correct_answer];
+    const options = [...q.incorrect_answers, q.correct_answer];
 
   }
 })
@@ -102,7 +120,7 @@ app.command("/toothless-english", async ({ ack, respond}) => {
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct = decode(q.question_answer);
-    const option = [...q.incorrect_answers, q.correct_answer];
+    const options = [...q.incorrect_answers, q.correct_answer];
 
   }
 })
@@ -111,11 +129,11 @@ app.command("/toothless-history", async ({ ack, respond}) => {
   await ack();
 
   try{
-    const respnse = await axios.get("https://opentdb.com/api.php?amount=1&category=");
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
     const q = response.data.results[0];
-    const questions = decode(q.question);
+    const question = decode(q.question);
     const correct = decode(q.question_answer);
-    const option = [...q.incorrect_answers, q.correct_answer];
+    const options = [...q.incorrect_answers, q.correct_answer];
   }
 })
 
@@ -125,11 +143,21 @@ app.commands("/toothless-computer", async ({ ack, respond}) => {
   try{
     const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
     const q = response.data.results[0];
-    const questions = decode(q.question);
+    const questions= decode(q.question);
     const correct = decode(q.question-answer);
-    const option = [...q.incorrect_answers, q.correct_answer];
+    const options = [...q.incorrect_answers, q.correct_answer];
   }
 })
+
+//geography comand
+app.command("/toothless-geography", async ({ack, rsepond}) => {
+  await ack();
+
+  try{
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
+    const q = response.data.
+  }
+})*/
 (async () => {
   await app.start();
   console.log("bot is running!");
