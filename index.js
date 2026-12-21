@@ -83,6 +83,7 @@ app.action('quiz_answer', async ({ ack, body, client}) => {
 //math command
 app.command("/toothless-math", async ({ ack, respond }) => {
   await ack();
+
   try{
     const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
     const q = response.data.results[0];
@@ -92,8 +93,21 @@ app.command("/toothless-math", async ({ ack, respond }) => {
 
   }
 })
+//english command
+app.command("/toothless-english", async ({ ack, respond}) => {
+  await ack();
 
+  try{
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
+    const q = response.data.results[0];
+    const question = decode(q.question);
+    const correct = decode(q.question_answer);
+    const option = [...q.incorrect_answers, q.correct_answer];
 
+  }
+})
+
+app.command
 
 (async () => {
   await app.start();
