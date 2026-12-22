@@ -188,12 +188,12 @@ app.command("/toothless-english", async ({ ack, body, client, respond}) => {
           }))
         }
       ]
-    });
+  });
   } catch (err) {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
-await.action(/quiz_answer_/, async ({ ack, body, client}) => {
+app.action(/quiz_answer_/, async ({ ack, body, client}) => {
   await ack();
   const parts = body.actions[0].value.split('|||');
   const picked = parts[1];
