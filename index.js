@@ -183,7 +183,7 @@ app.command("/toothless-history", async ({ ack, body, client, respond}) => {
   }
 });
 
-/*
+//computer command
 app.commands("/toothless-computer", async ({ ack, respond}) => {
   await ack();
 
@@ -193,8 +193,31 @@ app.commands("/toothless-computer", async ({ ack, respond}) => {
     const questions= decode(q.question);
     const correct = decode(q.question-answer);
     const options = [...q.incorrect_answers, q.correct_answer];
+    option.sort(() => Math.random() - 0.5);
+
+    await client.chat.postMessage({ 
+      channel: body.channel_id,
+      text:question,
+      blocks: [
+        { 
+          type: "section",
+          text: { type: "mrkdwn", text: `*QUIZ*\n${question}` }
+        },
+        {
+          type: "actions",
+          elements: options.map((opt, i) => ({
+            type: "button",
+            text: { type: "plain_text", text: decode(opt).slice(0, 70) },
+            value: decode(opt) + "|||" + correct + "|||" + question,
+            action_id: `quiz_answer_${i}`
+          }))
+        }
+      ]
+    });
+  } catch (err) {
+    console.error("REAL ERROR:", err.data || err.stack || err)
   }
-})
+});
 /*
 //geography comand
 app.command("/toothless-geography", async ({ack, rsepond}) => {
