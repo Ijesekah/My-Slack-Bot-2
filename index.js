@@ -97,20 +97,67 @@ app.action(/quiz_answer_/, async ({ ack, body, client}) => {
     ]
   });
 });
-/*
 //math command
-app.command("/toothless-math", async ({ ack, respond }) => {
+app.command("/toothless-math", async ({ ack, body, client, respond }) => {
   await ack();
 
-  try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
+  try {
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=19");
     const q = response.data.results[0];
     const question = decode(q.question);
-    const correct  = decode(q.correct_answer);
+    const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
+    options.sort(() => Math.random() - 0.5);
 
+    await client.chat.postMessage({
+      channel: body.channel_id,
+      text: question,
+      blocks: [
+      {
+        type: "section",
+        text: { type: "mrkdwn", text: `*MATH QUIZ*\n${question}` } 
+      },
+      {
+        type: "actions",
+        elements: options.map((opt, i) => ({
+          type: "button",
+          text: { type: "plain_text", text: decode(opt).slice(0, 70) },
+          value: decode(opt) + "|||" + correct +"|||" + question,
+          action_id: `quiz_answer_${i}`
+        }))
+      }
+    ]
+});
+  } catch (err) {
+    console.error("REAL ERROR:", err.data || err.stack || err)
   }
-})
+});
+app.action(/quiz_answer_/, async ({ ack, body, client}) => {
+  await ack();
+  const parts = body.actions[0].value.split('|||');
+  const picked = parts[0];
+  const correct = parts[1];
+  const question = parts[2];
+
+  let text = "";
+  if (picked === correct) {
+    text = `✔ Correct! The answer is *${correct}*`;
+  } else {
+    text =`❌ Wrong! You picked *${picked} Correct answer is *${correct}*`
+  };
+
+  await client.chat.update({
+    channel: body.channel.id,
+    ts: body.message.ts,
+    text: text,
+    blocks: [
+      { type: "section", text: { type:"mrkdwn", text:`*MATH QUIZ*\n${question}`} },
+      { type: "section", text: { type:"mrkdwn", text: text} }
+    ]
+  });
+});
+
+/*
 //english command
 app.command("/toothless-english", async ({ ack, respond}) => {
   await ack();
@@ -157,7 +204,8 @@ app.command("/toothless-geography", async ({ack, rsepond}) => {
     const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
     const q = response.data.
   }
-})*/
+})
+*/
 (async () => {
   await app.start();
   console.log("bot is running!");
