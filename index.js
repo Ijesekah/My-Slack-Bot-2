@@ -43,7 +43,7 @@ app.command("/toothless-science", async ({ ack, body, client, respond }) => {
   await ack();
 
   try {
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=17");
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=17");
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct = decode(q.correct_answer);
@@ -79,7 +79,7 @@ app.command("/toothless-math", async ({ ack, body, client, respond }) => {
   await ack();
 
   try {
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=19");
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=19");
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct = decode(q.correct_answer);
@@ -115,10 +115,10 @@ app.command("/toothless-english", async ({ ack, body, client, respond}) => {
   await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=10");
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=10");
     const q = response.data.results[0];
     const question = decode(q.question);
-    const correct = decode(q.question_answer);
+    const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
     options.sort(() => Math.random() - 0.5);
 
@@ -148,15 +148,15 @@ app.command("/toothless-english", async ({ ack, body, client, respond}) => {
 app.action(/quiz_answer_/, async ({ ack, body, client}) => {
   await ack();
   const parts = body.actions[0].value.split('|||');
-  const picked = parts[1];
-  const correct = parts[2];
+  const picked = parts[0];
+  const correct = parts[1];
   const question = parts[2];
 
   let text = "";
   if (picked === correct) {
-    text = `✔ Correct! The answer is *${correct}`;
+    text = `✔ Correct! The answer is *${correct}*`;
   } else {
-    text = `❌ Wrong! You picked *${picked}. Correct answer is *${correct}*`;
+    text = `❌ Wrong! You picked *${picked}*. Correct answer is *${correct}*`;
   };
 
   await client.chat.update({
