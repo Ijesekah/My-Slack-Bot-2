@@ -221,16 +221,16 @@ app.command("/toothless-computer", async ({ ack, body, client, respond}) => {
 });
 
 //geography command
-app.command("/toothless-geography", async ({ack,body, client, respond}) => {
+app.command("/toothless-history", async ({ ack, body, client, respond}) => {
   await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=22");
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=23");
     const q = response.data.results[0];
     const question = decode(q.question);
-    const correct = decode(q.correct_answer)
+    const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
-    options,sort(() => Math.random() -0.5);
+    options.sort(() => Math.random() - 0.5);
 
     await client.chat.postMessage({
       channel: body.channel_id,
@@ -242,18 +242,56 @@ app.command("/toothless-geography", async ({ack,body, client, respond}) => {
         },
         {
           type: "actions",
-          elements: options.map((opt, i)  => ({
+          elements: options.map((opt, i) => ({
             type: "button",
-            text: {type: "plain_text", text: decode(opt).slice(0, 70) },
+            text: { type: "plain_text", text: decode(opt).slice(0, 70) },
+            value: decode(opt) + "|||" + correct + "|||" + question,
             action_id: `quiz_answer_${i}`
           }))
         }
       ]
-    });
+  });
   } catch (err) {
-    console.err("REAL ERROR:", err.data || err.stack || err)
+    console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
+
+//computer command
+app.command("/toothless-geography", async ({ ack, body, client, respond}) => {
+  await ack();
+
+  try{
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=22");
+    const q = response.data.results[0];
+    const question = decode(q.question);
+    const correct = decode(q.correct_answer);
+    const options = [...q.incorrect_answers, q.correct_answer];
+    options.sort(() => Math.random() - 0.5);
+
+    await client.chat.postMessage({
+      channel: body.channel_id,
+      text: question,
+      blocks: [
+        {
+          type: "section",
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
+        },
+        {
+          type: "actions",
+          elements: options.map((opt, i) => ({
+            type: "button",
+            text: { type: "plain_text", text: decode(opt).slice(0, 70) },
+            value: decode(opt) + "|||" + correct + "|||" + question,
+            action_id: `quiz_answer_${i}`
+          }))
+        }
+      ]
+  });
+  } catch (err) {
+    console.error("REAL ERROR:", err.data || err.stack || err)
+  }
+});
+
 
 app.action(/quiz_answer_/, async ({ ack, body, client}) => {
   await ack();
