@@ -56,7 +56,7 @@ app.command("/toothless-science", async ({ ack, body, client, respond }) => {
       blocks: [
       {
         type: "section",
-        text: { type: "mrkdwn", text: `*SCIENCE QUIZ*\n${question}` } 
+        text: { type: "mrkdwn", text: `*QUIZ*\n${question}` } 
       },
       {
         type: "actions",
@@ -73,30 +73,7 @@ app.command("/toothless-science", async ({ ack, body, client, respond }) => {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
-app.action(/quiz_answer_/, async ({ ack, body, client}) => {
-  await ack();
-  const parts = body.actions[0].value.split('|||');
-  const picked = parts[0];
-  const correct = parts[1];
-  const question = parts[2];
 
-  let text = "";
-  if (picked === correct) {
-    text = `✔ Correct! The answer is *${correct}*`;
-  } else {
-    text =`❌ Wrong! You picked *${picked} Correct answer is *${correct}*`
-  };
-
-  await client.chat.update({
-    channel: body.channel.id,
-    ts: body.message.ts,
-    text: text,
-    blocks: [
-      { type: "section", text: { type:"mrkdwn", text:`*SCIENCE QUIZ*\n${question}`} },
-      { type: "section", text: { type:"mrkdwn", text: text} }
-    ]
-  });
-});
 //math command
 app.command("/toothless-math", async ({ ack, body, client, respond }) => {
   await ack();
@@ -115,7 +92,7 @@ app.command("/toothless-math", async ({ ack, body, client, respond }) => {
       blocks: [
       {
         type: "section",
-        text: { type: "mrkdwn", text: `*MATH QUIZ*\n${question}` } 
+        text: { type: "mrkdwn", text: `*QUIZ*\n${question}` } 
       },
       {
         type: "actions",
@@ -132,31 +109,6 @@ app.command("/toothless-math", async ({ ack, body, client, respond }) => {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
-app.action(/quiz_answer_/, async ({ ack, body, client}) => {
-  await ack();
-  const parts = body.actions[0].value.split('|||');
-  const picked = parts[0];
-  const correct = parts[1];
-  const question = parts[2];
-
-  let text = "";
-  if (picked === correct) {
-    text = `✔ Correct! The answer is *${correct}*`;
-  } else {
-    text =`❌ Wrong! You picked *${picked} Correct answer is *${correct}*`
-  };
-
-  await client.chat.update({
-    channel: body.channel.id,
-    ts: body.message.ts,
-    text: text,
-    blocks: [
-      { type: "section", text: { type:"mrkdwn", text:`*MATH QUIZ*\n${question}`} },
-      { type: "section", text: { type:"mrkdwn", text: text} }
-    ]
-  });
-});
-
 
 //english command
 app.command("/toothless-english", async ({ ack, body, client, respond}) => {
@@ -176,7 +128,7 @@ app.command("/toothless-english", async ({ ack, body, client, respond}) => {
       blocks: [
         {
           type: "section",
-          text: { type: "mrkdwn", text: `ENGLISH QUIZ*\n${question}`}
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
         },
         {
           type: "actions",
@@ -212,7 +164,7 @@ app.action(/quiz_answer_/, async ({ ack, body, client}) => {
     ts: body.message.ts,
     text: text,
     blocks: [
-      { type: "section", text: { type:"mrkdwn", text:`*ENGLISH QUIZ*\n${question}`} },
+      { type: "section", text: { type:"mrkdwn", text:`*QUIZ*\n${question}`} },
       { type: "section", text: {type:"mrkdwn",text: text}}
     ]
   });
