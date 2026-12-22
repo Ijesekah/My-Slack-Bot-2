@@ -184,7 +184,7 @@ app.command("/toothless-history", async ({ ack, body, client, respond}) => {
 });
 
 //computer command
-app.commands("/toothless-computer", async ({ ack, respond}) => {
+app.commands("/toothless-computer", async ({ ack, body, client, respond}) => {
   await ack();
 
   try{
