@@ -184,24 +184,24 @@ app.command("/toothless-history", async ({ ack, body, client, respond}) => {
 });
 
 //computer command
-app.commands("/toothless-computer", async ({ ack, body, client, respond}) => {
+app.command("/toothless-computer", async ({ ack, body, client, respond}) => {
   await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=18");
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=18");
     const q = response.data.results[0];
-    const questions= decode(q.question);
-    const correct = decode(q.question-answer);
+    const question = decode(q.question);
+    const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
-    option.sort(() => Math.random() - 0.5);
+    options.sort(() => Math.random() - 0.5);
 
-    await client.chat.postMessage({ 
+    await client.chat.postMessage({
       channel: body.channel_id,
-      text:question,
+      text: question,
       blocks: [
-        { 
+        {
           type: "section",
-          text: { type: "mrkdwn", text: `*QUIZ*\n${question}` }
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
         },
         {
           type: "actions",
@@ -213,7 +213,7 @@ app.commands("/toothless-computer", async ({ ack, body, client, respond}) => {
           }))
         }
       ]
-    });
+  });
   } catch (err) {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
