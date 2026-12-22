@@ -351,10 +351,6 @@ app.command("/toothless-government", async ({ ack, body, client, respond}) => {
           text: { type: "mrkdwn", text: `QUIZ\n${question}`}
         },
         {
-          type: "section",
-          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
-        },
-        {
           type: "actions",
           elements: options.map((opt, i) => ({
             type: "button",
