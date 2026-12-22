@@ -31,7 +31,7 @@ app.command("/toothless-help", async ({ ack, respond}) => {
     /tootless-computer - Gives a random computer/ict question
     /toothless-geography - Gives a random geography question
     /toothless-art - Gives a random art question
-    /toothless-government - Ggives a random government/politics question
+    /toothless-government - Gives a random government/politics question
     /toothless-general - Gives random questions from general knowledge
     /toothless-random - Gives a random question from a random subjects or other things`
   });
