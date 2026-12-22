@@ -222,7 +222,7 @@ app.command("/toothless-computer", async ({ ack, body, client, respond}) => {
 });
 
 //geography command
-app.command("/toothless-history", async ({ ack, body, client, respond}) => {
+app.command("/toothless-geography", async ({ ack, body, client, respond}) => {
   await ack();
 
   try{
@@ -295,14 +295,15 @@ app.command("/toothless-geography", async ({ ack, body, client, respond}) => {
 
 //art command
 app.command("/toothless-art", async ({ ack, body, client, respond}) => {
-  await ack;
+  await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=25")
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=25");
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
+    options.sort(() => Math.random() - 0.5);
 
     await client.chat.postMessage({
       channel: body.channel_id,
@@ -310,11 +311,7 @@ app.command("/toothless-art", async ({ ack, body, client, respond}) => {
       blocks: [
         {
           type: "section",
-          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
-        },
-        {
-          type: "section",
-          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
         },
         {
           type: "actions",
@@ -326,21 +323,22 @@ app.command("/toothless-art", async ({ ack, body, client, respond}) => {
           }))
         }
       ]
-    });
+  });
   } catch (err) {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
 //government command
 app.command("/toothless-government", async ({ ack, body, client, respond}) => {
-  await ack;
+  await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=24")
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=24");
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
+    options.sort(() => Math.random() - 0.5);
 
     await client.chat.postMessage({
       channel: body.channel_id,
@@ -348,7 +346,7 @@ app.command("/toothless-government", async ({ ack, body, client, respond}) => {
       blocks: [
         {
           type: "section",
-          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
         },
         {
           type: "actions",
@@ -360,21 +358,22 @@ app.command("/toothless-government", async ({ ack, body, client, respond}) => {
           }))
         }
       ]
-    });
+  });
   } catch (err) {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
 // general command
 app.command("/toothless-general", async ({ ack, body, client, respond}) => {
-  await ack;
+  await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=9")
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=9");
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
+    options.sort(() => Math.random() - 0.5);
 
     await client.chat.postMessage({
       channel: body.channel_id,
@@ -382,7 +381,7 @@ app.command("/toothless-general", async ({ ack, body, client, respond}) => {
       blocks: [
         {
           type: "section",
-          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
         },
         {
           type: "actions",
@@ -394,7 +393,7 @@ app.command("/toothless-general", async ({ ack, body, client, respond}) => {
           }))
         }
       ]
-    });
+  });
   } catch (err) {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
@@ -402,14 +401,15 @@ app.command("/toothless-general", async ({ ack, body, client, respond}) => {
 
 //random command
 app.command("/toothless-random", async ({ ack, body, client, respond}) => {
-  await ack;
+  await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple")
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple");
     const q = response.data.results[0];
     const question = decode(q.question);
     const correct = decode(q.correct_answer);
     const options = [...q.incorrect_answers, q.correct_answer];
+    options.sort(() => Math.random() - 0.5);
 
     await client.chat.postMessage({
       channel: body.channel_id,
@@ -417,11 +417,7 @@ app.command("/toothless-random", async ({ ack, body, client, respond}) => {
       blocks: [
         {
           type: "section",
-          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
-        },
-        {
-          type: "section",
-          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
         },
         {
           type: "actions",
@@ -433,7 +429,7 @@ app.command("/toothless-random", async ({ ack, body, client, respond}) => {
           }))
         }
       ]
-    });
+  });
   } catch (err) {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
