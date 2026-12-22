@@ -31,7 +31,8 @@ app.command("/toothless-help", async ({ ack, respond}) => {
     /tootless-computer - Gives a random computer/ict question
     /toothless-geography - Gives a random geography question
     /toothless-art - Gives a random art question
-    /toothless-random - Gives a random question from a random subject`
+    /toothless-general - Gives random questions from general knowledge
+    /toothless-random - Gives a random question from a random subjects`
   });
 });
 
@@ -218,17 +219,42 @@ app.command("/toothless-computer", async ({ ack, body, client, respond}) => {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
-/*
-//geography comand
-app.command("/toothless-geography", async ({ack, rsepond}) => {
+
+//geography command
+app.command("/toothless-geography", async ({ack,body, client, respond}) => {
   await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
-    const q = response.data.
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=22");
+    const q = response.data.results[0];
+    const question = decode(q.question);
+    const correct = decode(q.correct_answer)
+    const options = [...q.incorrect_answers, q.correct_answer];
+    options,sort(() => Math.random() -0.5);
+
+    await client.chat.postMessage({
+      channel: body.channel_id,
+      text: question,
+      blocks: [
+        {
+          type: "section",
+          text: { type: "mrkdwn", text: `QUIZ*\n${question}`}
+        },
+        {
+          type: "actions",
+          elements: options.map((opt, i)  => ({
+            type: "button",
+            text: {type: "plain_text", text: decode(opt).slice(0, 70) },
+            action_id: `quiz_answer_${i}`
+          }))
+        }
+      ]
+    });
+  } catch (err) {
+    console.err("REAL ERROR:", err.data || err.stack || err)
   }
-})
-*/
+});
+
 app.action(/quiz_answer_/, async ({ ack, body, client}) => {
   await ack();
   const parts = body.actions[0].value.split('|||');
