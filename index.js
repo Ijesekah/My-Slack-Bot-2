@@ -330,6 +330,44 @@ app.command("/toothless-art", async ({ ack, body, client, respond}) => {
     console.error("REAL ERROR:", err.data || err.stack || err)
   }
 });
+// general command
+app.command("/toothless-general", async ({ ack, body, client, respond}) => {
+  await ack;
+
+  try{
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&type=multiple&category=9")
+    const q = response.data.results[0];
+    const question = decode(q.question);
+    const correct = decode(q.correct_answer);
+    const options = [...q.incorrect_answers, q.correct_answer];
+
+    await client.chat.postMessage({
+      channel: body.channel_id,
+      text: question,
+      blocks: [
+        {
+          type: "section",
+          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
+        },
+        {
+          type: "section",
+          text: { type: "mrkdwn", text: `QUIZ\n${question}`}
+        },
+        {
+          type: "actions",
+          elements: options.map((opt, i) => ({
+            type: "button",
+            text: { type: "plain_text", text: decode(opt).slice(0, 70) },
+            value: decode(opt) + "|||" + correct + "|||" + question,
+            action_id: `quiz_answer_${i}`
+          }))
+        }
+      ]
+    });
+  } catch (err) {
+    console.error("REAL ERROR:", err.data || err.stack || err)
+  }
+});
 app.action(/quiz_answer_/, async ({ ack, body, client}) => {
   await ack();
   const parts = body.actions[0].value.split('|||');
