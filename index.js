@@ -188,7 +188,7 @@ app.commands("/toothless-computer", async ({ ack, respond}) => {
   await ack();
 
   try{
-    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=");
+    const response = await axios.get("https://opentdb.com/api.php?amount=1&category=18");
     const q = response.data.results[0];
     const questions= decode(q.question);
     const correct = decode(q.question-answer);
